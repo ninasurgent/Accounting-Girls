@@ -1,5 +1,5 @@
 # Mentor Google Sheet
-
+print('Mentor Google Sheet')
 import gspread
 import pandas as pd
 from google.auth import default
@@ -78,7 +78,7 @@ for mentor in mentors:
   print(f"Mentor {count}: {mentor.name}")
 
   # Mentee Google Sheet
-
+print('Mentee Google Sheet')
 import gspread
 import pandas as pd
 from google.auth import default
@@ -156,7 +156,7 @@ for mentee in mentees:
   print(f"Mentee {count}: {mentee.name}")
 
   #Scoring System + Fuzzy Matching
-
+print('Fuzzy-Matching')
 !pip install rapidfuzz
 from rapidfuzz import fuzz
 import re
@@ -192,7 +192,8 @@ def fuzzy_match(answer1, answer2):
           break
 
   return points
-
+  
+print('Scoring System')
 def match_score(mentor, mentee):
   score = 0
 
@@ -268,8 +269,8 @@ for mentee in mentees:
     print(f"Mentor: {mentor.name} - Score: {score}")
 
 # Group Formation
-num_mentors = int(input("Enter the number of mentors: ")) #idk if this works
-num_mentees = int(input("Enter the number of mentees: "))
+print('Group Formation')
+max_mentees = int(input("Enter the maximum number of mentees per mentor: "))
 
 def compatibility():
 
@@ -287,7 +288,7 @@ def compatibility():
       if mentee not in assigned:
 
         for mentor in mentors:
-          if len(mentor.group) < 4:
+          if len(mentor.group) < max_mentees:
             score = match_score(mentor, mentee)
 
             if score > highest_score: #is this score better than the highest score yet
@@ -310,7 +311,8 @@ def compatibility():
 compatibility()
 
 # Fuzzy Matching Check
-
+print()
+print('Fuzzy-Matching Check')
 for mentee in mentees:
   print(f"\nMentee: {mentee.name}")
   print(f"Clubs: {mentee.clubs}")
